@@ -142,7 +142,7 @@
       "ref": "external/23",
       "title": "端侧 8G 卡跑大模型的真实吞吐，等固定环境再测",
       "text": "本期外部资讯提到 PyTorch 2.16 与 8G 卡运行更大模型的说法，但没有形成可复核的任务级成本、质量和延迟记录。拿到固定版本、量化配置、输入集和质量门槛后再做端侧对照；在此之前只保留为观察项。",
-      "url": "https://pytorch.org/blog/pytorch2-16/",
+      "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
       "paper": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/23/",
       "signal": "PyTorch 2.16 提速，8G 卡跑 35B",
       "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/23/"

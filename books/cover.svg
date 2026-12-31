@@ -1,0 +1,7 @@
+<svg viewBox="0 0 416 290" aria-label="两张对话气泡相叠，一张有问号，另一张有回应的线条" role="img">
+<g transform="rotate(-8 155 132)">
+<path fill="#c0f2d3" d="M56 26H224Q252 26 252 54V146Q252 174 224 174H126L65 221L74 174H56Q24 174 24 144V55Q24 26 56 26Z"/>
+<path d="M104 83C104 40 176 38 176 77C176 105 138 99 138 121" stroke="#142e62" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="138" cy="146" r="9" fill="#142e62"/></g>
+<g transform="rotate(7 280 182)"><path fill="#fffefa" stroke="#142e62" stroke-width="6" d="M206 102H359Q390 102 390 132V204Q390 232 359 232H346L351 272L295 232H206Q176 232 176 202V132Q176 102 206 102Z"/>
+<path d="M217 145h130M217 171h110M217 197h65" stroke="#142e62" stroke-width="10" stroke-linecap="round"/></g>
+<path d="M287 80l6-31m12 40 27-29m-13 43 32-9M125 225l-21 24m41-17-3 27" fill="none" stroke="#ffbf6a" stroke-width="6" stroke-linecap="round"/></svg>
