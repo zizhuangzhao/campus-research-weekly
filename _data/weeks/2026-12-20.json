@@ -1,0 +1,295 @@
+{
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "url": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/",
+  "checked": "2026-12-31",
+  "count": 183,
+  "cs": {
+    "lead": "本周把“跑得快、记得住、看得准”拆成可复核的验收表：真实代码优化看语义等价，智能体自进化看留出题，流式视频看历史记忆是否伤害当前理解。",
+    "change": "补录历史刊。三项均保留上游原始讨论与论文/代码的边界：榜单数字只作待复核事实，学生实验必须另设留出集和失败条件。",
+    "items": [
+      {
+        "id": "endlessperf",
+        "title": "优化真的更快，还是只会过单测？",
+        "field": "软件工程与系统评测",
+        "level": "大二至研一",
+        "basic": true,
+        "kit": "Python · Docker · CPU 回放",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-3/9",
+        "reason": "把性能优化从单测通过改成语义等价、真实仓库和可重复测速，适合做评测工具或课程项目。",
+        "fact": "周报详情称 EndlessPerf 1.0 覆盖 9 种语言、46 个真实开源项目，并用冻结差分 Fuzz 检查语义等价；团队报告 19 个系统中 16 个超过人类合并 PR。GitHub 仓库当前许可字段为 Other/NOASSERTION，因此不能把它写成已确认的宽松开源许可。",
+        "linktype": "周报直接关联 · 原始技术报告与代码",
+        "links": [
+          [
+            "原始技术报告 PDF",
+            "https://tychoresearch.github.io/endlessperf/assets/endlessperf-tech-report.pdf"
+          ],
+          [
+            "作者代码与评测套件",
+            "https://github.com/cogito233/EndlessPerf-Preview"
+          ],
+          [
+            "在线榜单与逐行 Diff",
+            "https://tychoresearch.github.io/endlessperf/"
+          ]
+        ],
+        "week": "用两个小型真实仓库各选 5 个有基准测试的任务，先记录原始运行时间。第 2 至 4 天实现语义不变量检查和配对计时，第 5 至 7 天加入一个故意过单测但改变边界行为的补丁，确认工具能拒绝。",
+        "deep": "第 2 周按仓库留出任务；第 3 周固定 CPU、编译器、输入和重复次数，比较单测、差分 Fuzz 与人工审查三种门槛；第 4 周报告加速比、错误拒绝和漏放，并以仓库为单位重采样。若收益只在合成微基准出现，结论退回到教学演示。",
+        "output": "交付一个输入补丁、测试命令和基准结果即可复跑的验收器；验收样例必须同时包含合法加速、语义破坏和噪声波动三类。",
+        "limit": "报告中的榜单、39 个静默 bug 等数字来自作者材料，尚未由本周报流程独立复测；仓库许可未明确，不能直接复制其数据或代码到公开项目。",
+        "prompt": "请只根据我提供的补丁、测试日志和基准环境，分开判断单测通过、语义等价和真实加速。先列出不可比的环境差异，再给出应拒绝的结论；不要把一次成功运行当成普遍规律。",
+        "signal": "EndlessPerf 1.0 放榜，16 系统赢人类",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-3/9/"
+      },
+      {
+        "id": "sens",
+        "title": "模型自进化的增益，来自 RL 还是来自更好的 Harness？",
+        "field": "智能体评测与强化学习",
+        "level": "大三至研二",
+        "basic": false,
+        "kit": "Python · 小模型 · 固定验证器",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-2/3",
+        "reason": "把“自进化”拆成可对照的 RL、合成题和工具脚手架因素，能直接形成一套消融实验。",
+        "fact": "周报详情记录 SENS 用 1,024 道外部数学题和固定验证器进行九轮闭环，作者报告 Qwen3-4B 六项数学基准均分由 43.77% 到 68.05%。论文页面可查；周报同时记录了 Harness RSI 的替代解释，因此增益归因仍是未知。",
+        "linktype": "周报直接关联 · 论文与独立对照问题",
+        "links": [
+          [
+            "SENS 原论文",
+            "https://arxiv.org/abs/2612.20551"
+          ],
+          [
+            "论文镜像页",
+            "https://huggingface.co/papers/2612.20551"
+          ],
+          [
+            "历史周报详情",
+            "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-2/3/"
+          ]
+        ],
+        "week": "先用 100 道公开数学题和固定 verifier 建立静态题集。第 2 至 4 天做三组：只改 Harness、只做 RL、RL 加 Harness；第 5 至 7 天在未见题上计算通过率和每轮成本。",
+        "deep": "第 2 周冻结模型、题目和验证器；第 3 周做题目去重、训练顺序和随机种子消融；第 4 周留出 coding 任务并报告迁移率、重复题敏感性和单位正确答案成本。若提升只在同源题出现，判定为记忆/泄漏风险。",
+        "output": "交付可重跑的训练配置、题目哈希清单、留出集结果和三组增益分解表；验收时任何未运行任务都必须标缺失。",
+        "limit": "作者报告的提升和跨任务迁移未在本次云端流程中独立复现；不能据此宣称 RL 一定优于 Harness，也不能把论文结果推广到更大模型。",
+        "prompt": "请作为盲审复核员，先检查题目是否与训练集重叠，再按 RL、Harness 和数据因素分解增益。对没有留出结果的指标写‘未知’，不要用总分上升推断因果。",
+        "signal": "SENS 九轮自进化：作者拆解 RL 与 Harness",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-2/3/"
+      },
+      {
+        "id": "streamduo",
+        "title": "视频记住过去，是否反而看不清现在？",
+        "field": "多模态与流式系统",
+        "level": "大二至研一",
+        "basic": true,
+        "kit": "Python · 公开视频 · 可选 GPU",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-11/17",
+        "reason": "问题可压缩成历史回溯与当前帧理解的双指标，适合做帧预算、延迟和质量的联合评测。",
+        "fact": "周报详情介绍 StreamDuo 用历史文本记忆与近期视觉帧互补，并提出 Complementary On-Policy Self-Distillation；作者项目仓库公开 MIT 许可。详情报告的 OVO-Bench 74.51%、StreamingBench 83.31% 等数字应以论文表格为准，不能只引用群内转述。",
+        "linktype": "周报直接关联 · 论文、代码与项目页",
+        "links": [
+          [
+            "StreamDuo 原论文",
+            "https://arxiv.org/abs/2612.26075"
+          ],
+          [
+            "官方代码与权重入口",
+            "https://github.com/PolyU-VCLab/StreamDuo"
+          ],
+          [
+            "项目主页",
+            "https://polyu-vclab.github.io/StreamDuo-page/"
+          ]
+        ],
+        "week": "录制 12 段带短事件的桌面视频，逐段标注事件起止和当前问题。第 2 至 4 天比较只看近期帧、只用历史摘要和互补策略，第 5 至 7 天记录命中率、延迟和显存。",
+        "deep": "第 2 周按镜头切换和事件长度分层；第 3 周固定 4/8/16 帧预算并留出场景；第 4 周加入历史噪声和错误摘要，报告当前理解、回溯准确率与端到端延迟。若历史信息只在人工干净摘要下有效，结论限定为受控条件。",
+        "output": "交付可切换记忆策略的离线浏览器，能导出每个答案使用的时间片；用零事件和历史错误样例验收，防止空分母或错误记忆被算成正确。",
+        "limit": "普通帧采样不等价于原作训练与推理流程；数据集许可、权重下载和硬件需求需在复现前单独核对。",
+        "prompt": "给你视频时间戳、历史摘要和答案，请先标记当前问题需要的证据区间，再分别计算历史回溯与当前帧命中。无法由时间戳证明的内容写未知，不要猜模型准确率。",
+        "signal": "港理工开源 StreamDuo：4B 流式视频超 8B",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-11/17/"
+      }
+    ],
+    "watch": {
+      "ref": "external/23",
+      "title": "端侧 8G 卡跑大模型的真实吞吐，等固定环境再测",
+      "text": "本期外部资讯提到 PyTorch 2.16 与 8G 卡运行更大模型的说法，但没有形成可复核的任务级成本、质量和延迟记录。拿到固定版本、量化配置、输入集和质量门槛后再做端侧对照；在此之前只保留为观察项。",
+      "url": "https://pytorch.org/blog/pytorch2-16/",
+      "paper": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/23/",
+      "signal": "PyTorch 2.16 提速，8G 卡跑 35B",
+      "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/23/"
+    }
+  },
+  "em": {
+    "lead": "本周把技术热点翻译成运营问题：工具是否真的减少交付摩擦，模型升级是否同时改变质量与成本，评测平台如何避免把漂亮榜单当成决策证据。",
+    "change": "补录历史刊。经管版只把上游材料作为问题线索，另列数据、对照和因果局限；没有授权的任务级数据时，不对员工或消费者作结论。",
+    "items": [
+      {
+        "id": "agentgraph",
+        "title": "多 Agent 项目卡住时，任务图能减少多少协调成本？",
+        "field": "组织运营与生产率",
+        "level": "大二至研二",
+        "basic": true,
+        "kit": "本地日志 · CSV · 可选 Python",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-9/10",
+        "reason": "把“上下文丢失、依赖不清、验收证据散落”转成可量化的交付指标，适合做团队流程试点。",
+        "fact": "周报详情称 AgentGraph 可跨会话维护任务图、模块依赖、Agent 分工、阻塞原因和验收证据，仓库描述为 local-first 的开发工具，GitHub 元数据显示 MIT 许可。是否减少交付时间尚无对照证据。",
+        "linktype": "周报直接关联 · 工具仓库与原始详情",
+        "links": [
+          [
+            "AgentGraph 官方仓库",
+            "https://github.com/makerY666/AgentGraph"
+          ],
+          [
+            "项目主页",
+            "https://makery666.github.io/AgentGraph/"
+          ],
+          [
+            "历史周报详情",
+            "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-9/10/"
+          ]
+        ],
+        "week": "选一个四人以内的小项目，连续记录 10 个任务的开始、阻塞、返工和验收时间。前 3 天不用插件建立基线，第 4 至 7 天启用任务图，保持任务难度和成员不变，比较交付周期和缺失证据数。",
+        "deep": "第 2 周预注册任务分层和主要结果；第 3 周用相似项目做交叉对照，记录学习成本与额外维护时间；第 4 周按任务类型报告中位交付时间、返工率和阻塞发现提前量。若团队同时换模型或负责人，停止因果解释。",
+        "output": "交付一个匿名化任务表和决策仪表板，能从日志重建依赖、阻塞和验收证据；空日志不能被默认为零耗时。",
+        "limit": "单个开源工具和小团队试点不能证明生产率提升；任务图可能只是把原有管理工作显性化，且日志涉及团队隐私与授权。",
+        "prompt": "请作为运营分析师，只根据任务级时间线计算交付周期、等待时间、返工率和缺失证据数。先列出同时发生的流程变化，再判断哪些差异不能归因于任务图。",
+        "signal": "AgentGraph 开源：多 Agent 进度画成任务图",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-9/10/"
+      },
+      {
+        "id": "deepseek-ops",
+        "title": "模型升级的并行调用，省的是等待时间还是增加了返工？",
+        "field": "平台运营与生产率",
+        "level": "大一至研二",
+        "basic": true,
+        "kit": "电子表格 · API 日志 · 可选脚本",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-3/2",
+        "reason": "把“更快”拆为往返次数、端到端延迟、合格率和返工成本，能直接服务模型采购或路由决策。",
+        "fact": "周报详情引用 DeepSeek 官方更新日志：V4.1-Flash-1214 支持原生并行工具调用且价格不变；社区示意把 6 次调用从 6 趟压到 3 趟，但详情同时记录了指令遵循异常与版本灰度风险。官方指标和社区实测必须分开。",
+        "linktype": "周报直接关联 · 厂商更新与权重",
+        "links": [
+          [
+            "官方更新日志",
+            "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-%E6%9B%B4%E6%96%B0"
+          ],
+          [
+            "公开权重页",
+            "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          ],
+          [
+            "历史周报详情",
+            "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-3/2/"
+          ]
+        ],
+        "week": "做 20 个固定的多工具任务，记录串行与并行两种编排的调用趟数、总耗时、错误和人工复核分钟。第 2 至 4 天先离线回放日志，第 5 至 7 天在同一版本、同一限额下做小规模 A/B。",
+        "deep": "第 2 周按任务复杂度分层并冻结路由；第 3 周重复三轮，控制版本、地区、温度和超时；第 4 周计算每个合格任务的 API 费加人工返工成本，并画出延迟—质量边界。若灰度或版本漂移无法控制，结论只保留为观测。",
+        "output": "交付采购决策表，分别展示等待时间、API 费用、合格率和返工成本；任何未完成任务必须标为缺失而不是成功。",
+        "limit": "官方基准不能代表团队工作流；社区贴出的 TPS、耗时和异常未经本次复测，价格与路由也可能变化。",
+        "prompt": "请核对两组 API 日志。先匹配任务 ID 和版本，再计算端到端延迟、成功率、返工分钟及每个合格任务全成本；不能把并行调用次数直接当成生产率。",
+        "signal": "DeepSeek 1214 并行提速，次日串台喊“宝贝”",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-3/2/"
+      },
+      {
+        "id": "worldatlas",
+        "title": "世界模型榜单能直接指导平台选型吗？",
+        "field": "平台治理与决策科学",
+        "level": "大二至研二",
+        "basic": false,
+        "kit": "公开报告 · CSV 评分表 · Python",
+        "r": [
+          2,
+          2,
+          1
+        ],
+        "p": [
+          2,
+          2,
+          1
+        ],
+        "ref": "group-10/2",
+        "reason": "把“模型排名”改成任务覆盖、稳定性和成本的组合决策，适合做评测治理或供应商选择原型。",
+        "fact": "周报详情确认 WorldAtlas 与 NVIDIA、Adobe 合作的技术报告、论文和代码公开；仓库元数据显示 MIT 许可。周报没有独立拆解其 44 模型榜单，因此本项目只研究指标映射，不宣称哪个模型更优。",
+        "linktype": "周报直接关联 · 论文与开源评测仓库",
+        "links": [
+          [
+            "WorldAtlas 原论文",
+            "https://arxiv.org/abs/2612.29238"
+          ],
+          [
+            "官方代码仓库",
+            "https://github.com/OpenEnvision/WorldAtlas"
+          ],
+          [
+            "历史周报详情",
+            "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-10/2/"
+          ]
+        ],
+        "week": "从公开报告中抽取任务、指标、模型和成本字段，先做一张 10 行决策表。按“质量达标优先”和“成本优先”各排一次，检查排序是否改变；缺失指标保留为空。",
+        "deep": "第 2 周按业务场景预注册权重；第 3 周在未参与设计的 20 个样例上复核，比较榜单顺序与实际验收；第 4 周做敏感性分析，报告权重变化、样本选择和测量误差。若排序对权重极敏感，决策工具必须显示不确定性。",
+        "output": "交付可编辑的模型选型表和一页决策说明，输入质量、延迟、成本、失败率后给出帕累托前沿；加入一个缺失关键指标的模型，验收时不得自动排第一。",
+        "limit": "榜单是评测结果，不是企业生产因果证据；合作方、数据许可、任务分布和指标定义都要逐项核对，不能把报告宣传语当作采购承诺。",
+        "prompt": "请把这份模型榜单改写成采购决策表。先核对指标定义和样本覆盖，再做达标约束、成本权重和敏感性分析；区分报告事实、计算结果和仍需现场试验的判断。",
+        "signal": "WorldAtlas 开源：世界模型评测报告与代码上线",
+        "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/group-10/2/"
+      }
+    ],
+    "watch": {
+      "ref": "external/21",
+      "title": "顶会投稿费变化对学生研究投入的影响，等待正式政策与预算数据",
+      "text": "本期外部资讯和社区详情讨论 ICLR 2027 等投稿费政策，但尚缺正式政策页、学校报销规则和投稿—录用任务级数据。拿到可核对政策版本与匿名预算后再做成本和参与率分析，不把群聊推测写成制度事实。",
+      "url": "https://openreview.net/",
+      "paper": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/21/",
+      "signal": "ICLR 2027 破 4.2 万，COLM 逼出抽签",
+      "source": "https://agent-hub-community.github.io/newspaper/weeks/2026-12-20/external/21/"
+    }
+  }
+}
